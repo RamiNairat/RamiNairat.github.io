@@ -192,5 +192,165 @@ if (filterButtons) {
   });
 }
 
+// ---------- Detail page, filled in using ?id= (detail.html) ----------
+
+const projectTitle = document.querySelector("#projectTitle");
+
+// Get the project named in the URL, or the first project
+function getProjectFromUrl() {
+  const id = new URLSearchParams(window.location.search).get("id");
+  return findProject(id) || projects[0];
+}
+
+// HTML for one FAQ accordion item (native details element)
+function faqHTML(item, index) {
+  const openAttr = index === 0 ? " open" : "";
+  return `
+    <details class="accordion-item" name="faq"${openAttr}>
+      <summary class="accordion-header">
+        ${item.q}
+        <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+      </summary>
+      <div class="accordion-body">${item.a}</div>
+    </details>
+  `;
+}
+
+// Put the project's text and data into the detail page
+function renderDetail(project) {
+  const index = projects.indexOf(project);
+  const nextProject = projects[(index + 1) % projects.length];
+
+  document.title = `${project.title} | Rami Nairatt`;
+  document.querySelector("#projectCategory").textContent = `${project.category} case study`;
+  projectTitle.textContent = project.title;
+  document.querySelector("#projectLead").textContent = project.lead;
+
+  const image = document.querySelector("#projectImage");
+  image.src = project.image;
+  image.alt = project.alt;
+
+  document.querySelector("#projectChallenge").textContent = project.challenge;
+  document.querySelector("#projectSolution").textContent = project.solution;
+  document.querySelector("#projectMore").textContent = project.more;
+  document.querySelector("#keyPoints").innerHTML = project.keyPoints.map((point) => `<li>${point}</li>`).join("");
+  document.querySelector("#faqAccordion").innerHTML = project.faq.map(faqHTML).join("");
+
+  document.querySelector("#metaCategory").textContent = project.category;
+  document.querySelector("#metaRole").textContent = project.role;
+  document.querySelector("#metaTools").textContent = project.tools.join(", ");
+  document.querySelector("#statYear").textContent = project.year;
+  document.querySelector("#statTools").textContent = project.tools.length;
+  document.querySelector("#statStatus").textContent = project.status;
+
+  const nextLink = document.querySelector("#nextProject");
+  nextLink.href = `detail.html?id=${nextProject.id}`;
+  nextLink.textContent = `Next: ${nextProject.title}`;
+
+  const detailSaveBtn = document.querySelector("#detailSaveBtn");
+  detailSaveBtn.dataset.id = project.id;
+  detailSaveBtn.setAttribute("aria-label", `Save ${project.title}`);
+  detailSaveBtn.addEventListener("click", () => toggleSaved(project.id));
+}
+
+if (projectTitle) {
+  renderDetail(getProjectFromUrl());
+}
+
+// ---------- Read more / Show less (detail.html) ----------
+
+const readMoreBtn = document.querySelector("#readMoreBtn");
+const moreText = document.querySelector("#moreText");
+
+// Show or hide the extra paragraph and update the button
+function toggleReadMore() {
+  const isHidden = moreText.classList.toggle("d-none");
+  readMoreBtn.textContent = isHidden ? "Read more" : "Show less";
+  readMoreBtn.setAttribute("aria-expanded", String(!isHidden));
+}
+
+if (readMoreBtn && moreText) {
+  readMoreBtn.addEventListener("click", toggleReadMore);
+}
+
+// ---------- Live character counter (contact.html) ----------
+
+const message = document.querySelector("#message");
+const charCount = document.querySelector("#charCount");
+
+// Show how many characters are used and warn near the limit
+function updateCharCount() {
+  const max = Number(message.getAttribute("maxlength"));
+  const used = message.value.length;
+  charCount.textContent = `${used} / ${max} characters`;
+  charCount.classList.toggle("is-near-limit", max - used <= 50);
+}
+
+if (message && charCount) {
+  message.addEventListener("input", updateCharCount);
+  updateCharCount();
+}
+
+// ---------- Around / Away status using Date (contact.html) ----------
+
+const statusText = document.querySelector("#statusText");
+const statusDot = document.querySelector("#statusDot");
+
+// Get the weekday (0 = Sunday) and hour in Toronto time
+function getTorontoTime(date) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Toronto",
+    weekday: "short",
+    hour: "numeric",
+    hourCycle: "h23"
+  }).formatToParts(date);
+  const weekdayName = parts.find((part) => part.type === "weekday").value;
+  const hour = Number(parts.find((part) => part.type === "hour").value);
+  const weekday = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(weekdayName);
+  return { weekday, hour };
+}
+
+// Available Monday to Friday, 9 AM to 5 PM Toronto time
+function updateAvailability() {
+  const { weekday, hour } = getTorontoTime(new Date());
+  const isOpen = weekday >= 1 && weekday <= 5 && hour >= 9 && hour < 17;
+  statusText.textContent = isOpen
+    ? "Around right now, so you'll probably hear back in a few hours."
+    : "Away right now. I'll reply on the next weekday.";
+  statusDot.classList.toggle("is-open", isOpen);
+}
+
+if (statusText && statusDot) {
+  updateAvailability();
+  // Re-check every minute in case the page stays open
+  setInterval(updateAvailability, 60000);
+}
+
+// ---------- Contact form check + thank-you dialog (contact.html) ----------
+
+const contactForm = document.querySelector("#contactForm");
+const formError = document.querySelector("#formError");
+
+// Validate the form, then open the thank-you dialog (nothing is sent)
+function handleSubmit(event) {
+  event.preventDefault();
+  if (!contactForm.checkValidity()) {
+    formError.textContent = "A few fields still need filling in.";
+    contactForm.reportValidity();
+    return;
+  }
+  formError.textContent = "";
+  const firstName = document.querySelector("#firstName").value.trim();
+  document.querySelector("#thanksText").textContent =
+    `Thanks ${firstName}! Heads up: this site has no backend, so the form doesn't actually send anything. Email me at rami.nairatt@gmail.com and I'll get back to you.`;
+  Dialog.getOrCreateInstance(document.querySelector("#thanksDialog")).show();
+  contactForm.reset();
+  updateCharCount();
+}
+
+if (contactForm) {
+  contactForm.addEventListener("submit", handleSubmit);
+}
+
 // Draw the saved badge and dialog list on every page
 updateSavedUI();

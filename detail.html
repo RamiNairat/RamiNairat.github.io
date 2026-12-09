@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Case study for one of Rami Nairatt's portfolio projects.">
+  <link rel="icon" href="data:,">
+  <title>Case Study | Rami Nairatt</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Bootstrap 6 and my scripts load as modules (deferred until the page is parsed) -->
+  <script type="module" src="js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <nav class="navbar md:navbar-expand site-nav sticky-top" aria-label="Main">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">RN.</a>
+
+        <!-- Drawer: slides in on phones, shows inline from md up -->
+        <dialog class="drawer drawer-end" id="navDrawer" aria-labelledby="navDrawerLabel">
+          <div class="drawer-header">
+            <p class="drawer-title fs-lg fw-bold mb-0" id="navDrawerLabel">Menu</p>
+            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
+          </div>
+          <div class="drawer-body">
+            <ul class="nav navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="detail.html">Case Study</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+            </ul>
+          </div>
+        </dialog>
+
+        <div class="d-flex align-items-center gap-2 ms-auto">
+          <button type="button" id="themeToggle" class="btn-subtle theme-secondary btn-sm" aria-pressed="false">Dark mode</button>
+          <button type="button" id="savedButton" class="btn-solid theme-primary btn-sm" data-bs-toggle="dialog" data-bs-target="#savedDialog">
+            Saved <span class="badge saved-badge" id="savedCount">0</span>
+          </button>
+          <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-controls="navDrawer" aria-label="Open menu">
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="container my-5">
+
+    <!-- Title and lead text are filled from js/data.js using ?id= in the URL -->
+    <section class="mb-4" aria-labelledby="projectTitle">
+      <p class="small-heading" id="projectCategory">Case Study</p>
+      <h1 id="projectTitle" class="fs-4xl mb-3">Project</h1>
+      <p id="projectLead" class="fs-lg mb-0"></p>
+    </section>
+
+    <div class="row g-5">
+      <!-- Main content -->
+      <article class="md:col-8" aria-labelledby="overviewTitle">
+        <figure class="detail-media mb-4">
+          <img id="projectImage" class="w-100" src="images/ig-tracker.svg" alt="">
+        </figure>
+
+        <h2 id="overviewTitle" class="fs-2xl">Overview</h2>
+        <h3 class="fs-lg mt-3">The challenge</h3>
+        <p id="projectChallenge"></p>
+        <h3 class="fs-lg">The solution</h3>
+        <p id="projectSolution"></p>
+
+        <!-- Read more / Show less (main.js) -->
+        <div id="moreText" class="d-none">
+          <p id="projectMore"></p>
+        </div>
+        <button type="button" id="readMoreBtn" class="btn-text theme-primary px-0 mb-4" aria-expanded="false" aria-controls="moreText">Read more</button>
+
+        <h2 class="fs-2xl">Key results</h2>
+        <ul id="keyPoints" class="key-points mb-4"></ul>
+
+        <h2 class="fs-2xl">FAQ</h2>
+        <!-- Accordion items are added by main.js (native details elements) -->
+        <div class="accordion mb-4" id="faqAccordion"></div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn-outline theme-primary" href="index.html#projects">Back to projects</a>
+          <button type="button" class="btn-solid theme-primary save-btn" id="detailSaveBtn" aria-pressed="false">Save</button>
+          <a class="btn-text theme-primary" id="nextProject" href="detail.html">Next project</a>
+        </div>
+      </article>
+
+      <!-- Sidebar -->
+      <aside class="md:col-4" aria-labelledby="sidebarTitle">
+        <div class="sidebar-panel">
+          <h2 id="sidebarTitle" class="fs-xl mb-3">Project details</h2>
+          <dl class="meta-list mb-0">
+            <dt>Category</dt>
+            <dd id="metaCategory"></dd>
+            <dt>Role</dt>
+            <dd id="metaRole"></dd>
+            <dt>Tools</dt>
+            <dd id="metaTools"></dd>
+          </dl>
+
+          <!-- Custom CSS Grid block (style.css .stat-grid) -->
+          <div class="stat-grid" aria-label="Project stats">
+            <div class="stat">
+              <span class="stat-number" id="statYear">2026</span>
+              <span class="stat-label">Year</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number" id="statTools">0</span>
+              <span class="stat-label">Tools used</span>
+            </div>
+            <div class="stat stat-wide">
+              <span class="stat-number" id="statStatus">Complete</span>
+              <span class="stat-label">Status</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- Saved projects dialog (list filled by main.js) -->
+  <dialog class="dialog" id="savedDialog" aria-labelledby="savedDialogLabel">
+    <div class="dialog-header">
+      <h2 class="dialog-title fs-xl" id="savedDialogLabel">Saved projects</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+    </div>
+    <div class="dialog-body">
+      <ul class="list-unstyled mb-0" id="savedList"></ul>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn-subtle theme-secondary" id="clearSaved">Clear all</button>
+      <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">Close</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <p class="mb-0">&copy; 2026 Rami Nairatt. Made for CCT360 at UTM.</p>
+    <ul class="footer-links">
+      <li><a href="https://github.com/RamiNairat">GitHub</a></li>
+      <li><a href="mailto:rami.nairatt@gmail.com">Email</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </footer>
+
+</body>
+</html>

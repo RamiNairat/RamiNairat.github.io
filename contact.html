@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Send Rami Nairatt a message about a project, internship or collaboration.">
+  <link rel="icon" href="data:,">
+  <title>Contact | Rami Nairatt</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Bootstrap 6 and my scripts load as modules (deferred until the page is parsed) -->
+  <script type="module" src="js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <nav class="navbar md:navbar-expand site-nav sticky-top" aria-label="Main">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">RN.</a>
+
+        <!-- Drawer: slides in on phones, shows inline from md up -->
+        <dialog class="drawer drawer-end" id="navDrawer" aria-labelledby="navDrawerLabel">
+          <div class="drawer-header">
+            <p class="drawer-title fs-lg fw-bold mb-0" id="navDrawerLabel">Menu</p>
+            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
+          </div>
+          <div class="drawer-body">
+            <ul class="nav navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="detail.html">Case Study</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="contact.html">Contact</a>
+          </li>
+            </ul>
+          </div>
+        </dialog>
+
+        <div class="d-flex align-items-center gap-2 ms-auto">
+          <button type="button" id="themeToggle" class="btn-subtle theme-secondary btn-sm" aria-pressed="false">Dark mode</button>
+          <button type="button" id="savedButton" class="btn-solid theme-primary btn-sm" data-bs-toggle="dialog" data-bs-target="#savedDialog">
+            Saved <span class="badge saved-badge" id="savedCount">0</span>
+          </button>
+          <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-controls="navDrawer" aria-label="Open menu">
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="container my-5">
+    <div class="row g-5">
+      <section class="lg:col-5" aria-labelledby="contactTitle">
+        <p class="small-heading">Contact</p>
+        <h1 id="contactTitle" class="fs-4xl mb-3">Let&rsquo;s work together.</h1>
+        <p class="fs-lg">Hiring for an internship, need a website, or just want to ask about one of my projects? Send me a message and I'll get back to you by email.</p>
+
+        <!-- Availability is calculated from the current time in main.js -->
+        <p class="contact-panel mb-3" id="availability" role="status">
+          <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+          <span id="statusText">Checking availability...</span>
+        </p>
+        <p class="fs-sm">I mostly answer on weekdays, 9 to 5 Toronto time.</p>
+      </section>
+
+      <section class="lg:col-7" aria-labelledby="formTitle">
+        <div class="contact-panel">
+          <h2 id="formTitle" class="fs-2xl mb-3">Send me a message</h2>
+          <form id="contactForm" novalidate>
+            <div class="row g-3">
+              <div class="md:col-6 form-group">
+                <label for="firstName" class="form-label">First name</label>
+                <input type="text" class="form-control" id="firstName" name="firstName" autocomplete="given-name" required>
+              </div>
+              <div class="md:col-6 form-group">
+                <label for="lastName" class="form-label">Last name</label>
+                <input type="text" class="form-control" id="lastName" name="lastName" autocomplete="family-name" required>
+              </div>
+              <div class="col-12 form-group">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email" autocomplete="email" required>
+              </div>
+              <div class="col-12 form-group">
+                <label for="topic" class="form-label">Topic</label>
+                <select class="form-control" id="topic" name="topic" required>
+                  <option value="">Choose a topic</option>
+                  <option value="internship">Internship or job opportunity</option>
+                  <option value="project">Web project</option>
+                  <option value="collaboration">Collaboration</option>
+                  <option value="other">Something else</option>
+                </select>
+              </div>
+              <div class="col-12 form-group">
+                <label for="message" class="form-label">Message</label>
+                <textarea class="form-control" id="message" name="message" rows="6" maxlength="500" required aria-describedby="charCount"></textarea>
+                <p class="form-text char-count mb-0" id="charCount">0 / 500 characters</p>
+              </div>
+              <div class="col-12">
+                <div class="d-flex align-items-center gap-2">
+                  <input type="checkbox" class="check" id="consent" name="consent" required>
+                  <label for="consent">It's okay to email me back about this.</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <p class="fs-sm mb-2" id="formError" role="alert"></p>
+                <button type="submit" class="btn-solid theme-primary">Send</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- Shown after a valid submit (no backend, nothing is sent) -->
+    <dialog class="dialog" id="thanksDialog" aria-labelledby="thanksTitle">
+      <div class="dialog-header">
+        <h2 class="dialog-title fs-xl" id="thanksTitle">Thanks!</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+      </div>
+      <div class="dialog-body">
+        <p class="mb-0" id="thanksText">Your message is ready.</p>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">Close</button>
+      </div>
+    </dialog>
+  </main>
+
+  <!-- Saved projects dialog (list filled by main.js) -->
+  <dialog class="dialog" id="savedDialog" aria-labelledby="savedDialogLabel">
+    <div class="dialog-header">
+      <h2 class="dialog-title fs-xl" id="savedDialogLabel">Saved projects</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+    </div>
+    <div class="dialog-body">
+      <ul class="list-unstyled mb-0" id="savedList"></ul>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn-subtle theme-secondary" id="clearSaved">Clear all</button>
+      <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">Close</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <p class="mb-0">&copy; 2026 Rami Nairatt. Made for CCT360 at UTM.</p>
+    <ul class="footer-links">
+      <li><a href="https://github.com/RamiNairat">GitHub</a></li>
+      <li><a href="mailto:rami.nairatt@gmail.com">Email</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </footer>
+
+</body>
+</html>
