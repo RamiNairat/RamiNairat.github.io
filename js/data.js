@@ -1,7 +1,4 @@
-// Portfolio projects shown on index.html and detail.html
-// Each object: id, title, category, description, image, plus my own fields
-// (alt, year, role, status, tools, lead, challenge, solution, more, keyPoints, faq)
-// Exported so main.js can import it (both files load as modules)
+// Projects
 export const projects = [
   {
     id: "ig-tracker",
@@ -9,7 +6,7 @@ export const projects = [
     category: "Web Development",
     description: "Tracks my Instagram stats over time so I can actually see what changed week to week.",
     image: "images/ig-tracker.svg",
-    alt: "Bar chart rising from left to right on a navy background",
+    alt: "Bar chart rising from left to right on a cream background",
     year: 2026,
     role: "Developer and Designer",
     status: "Complete",
@@ -34,7 +31,7 @@ export const projects = [
     category: "Business",
     description: "Site for my compliance business. I help Amazon sellers figure out why their documents got rejected.",
     image: "images/averis.svg",
-    alt: "Document with a check mark inside a shield shape",
+    alt: "White document with an orange check mark on navy",
     year: 2026,
     role: "Founder, Designer and Developer",
     status: "Live",
@@ -59,7 +56,7 @@ export const projects = [
     category: "Web Development",
     description: "My own voice assistant. I say its name, ask for something, and it handles my calendar and email.",
     image: "images/jarvis.svg",
-    alt: "Sound wave lines inside a circle",
+    alt: "Sound wave lines on a dark background",
     year: 2026,
     role: "Developer",
     status: "In progress",
@@ -159,7 +156,7 @@ export const projects = [
     category: "Data",
     description: "The spreadsheet I use to run my Beyblade reselling side hustle on eBay.",
     image: "images/beyblade-inventory.svg",
-    alt: "Spreadsheet grid with three highlighted columns",
+    alt: "Spreadsheet grid with one highlighted column",
     year: 2026,
     role: "Owner and Analyst",
     status: "Ongoing",
@@ -184,7 +181,7 @@ export const projects = [
     category: "Business",
     description: "A business I am starting: checking brands' packaging fee reports for overpayments.",
     image: "images/epr-audit.svg",
-    alt: "Packaging box with a recycling arrow loop",
+    alt: "Cardboard box with a recycling arrow",
     year: 2026,
     role: "Founder and Analyst",
     status: "In progress",
@@ -209,7 +206,7 @@ export const projects = [
     category: "UX Design",
     description: "A budgeting app idea that only shows one number: how much you can spend today.",
     image: "images/safe-to-spend.svg",
-    alt: "Phone outline showing one large number in the middle",
+    alt: "Phone showing one large number",
     year: 2026,
     role: "Product Designer",
     status: "Concept",

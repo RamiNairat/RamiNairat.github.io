@@ -8,7 +8,7 @@
   <title>Contact | Rami Nairatt</title>
   <link rel="stylesheet" href="css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
-  <!-- Bootstrap 6 and my scripts load as modules (deferred until the page is parsed) -->
+  <!-- Scripts -->
   <script type="module" src="js/bootstrap.bundle.min.js"></script>
   <script type="module" src="js/main.js"></script>
 </head>
@@ -20,7 +20,7 @@
       <div class="container">
         <a class="navbar-brand" href="index.html">RN.</a>
 
-        <!-- Drawer: slides in on phones, shows inline from md up -->
+        <!-- Drawer -->
         <dialog class="drawer drawer-end" id="navDrawer" aria-labelledby="navDrawerLabel">
           <div class="drawer-header">
             <p class="drawer-title fs-lg fw-bold mb-0" id="navDrawerLabel">Menu</p>
@@ -61,7 +61,7 @@
         <h1 id="contactTitle" class="fs-4xl mb-3">Let&rsquo;s work together.</h1>
         <p class="fs-lg">Hiring for an internship, need a website, or just want to ask about one of my projects? Send me a message and I'll get back to you by email.</p>
 
-        <!-- Availability is calculated from the current time in main.js -->
+        <!-- Status -->
         <p class="contact-panel mb-3" id="availability" role="status">
           <span class="status-dot" id="statusDot" aria-hidden="true"></span>
           <span id="statusText">Checking availability...</span>
@@ -117,7 +117,7 @@
       </section>
     </div>
 
-    <!-- Shown after a valid submit (no backend, nothing is sent) -->
+    <!-- Thanks dialog -->
     <dialog class="dialog" id="thanksDialog" aria-labelledby="thanksTitle">
       <div class="dialog-header">
         <h2 class="dialog-title fs-xl" id="thanksTitle">Thanks!</h2>
@@ -132,7 +132,7 @@
     </dialog>
   </main>
 
-  <!-- Saved projects dialog (list filled by main.js) -->
+  <!-- Saved dialog -->
   <dialog class="dialog" id="savedDialog" aria-labelledby="savedDialogLabel">
     <div class="dialog-header">
       <h2 class="dialog-title fs-xl" id="savedDialogLabel">Saved projects</h2>

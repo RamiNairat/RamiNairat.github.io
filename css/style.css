@@ -1,19 +1,42 @@
-/* CCT360 Project 2 - my styles
-   Colours and spacing match my Figma style guide (design/) */
+/* My styles */
 
-/* ---------- Design tokens ---------- */
+/* Fonts */
+@font-face {
+  font-family: "Roboto";
+  src: url("../fonts/roboto-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("../fonts/roboto-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("../fonts/roboto-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+
+/* Tokens */
 :root {
-  /* Colours from Project 1 */
+  /* Colours */
   --rn-navy: #29465F;        /* primary */
-  --rn-navy-dark: #1F3549;   /* primary hover */
-  --rn-ink: #1F2A36;         /* body text */
-  --rn-sky: #C7D8E8;         /* soft panels */
-  --rn-mist: #EAF0F6;        /* page background */
+  --rn-navy-dark: #1F3549;   /* hover */
+  --rn-ink: #1F2A36;         /* text */
+  --rn-sky: #C7D8E8;         /* panels */
+  --rn-mist: #EAF0F6;        /* background */
   --rn-steel: #AABAC8;       /* borders */
   --rn-orange: #D9822B;      /* accent */
-  --rn-card: #F5F8FB;        /* card surface */
+  --rn-orange-text: #9E5316; /* readable orange */
+  --rn-card: #F5F8FB;        /* cards */
 
-  /* Spacing and shape */
+  /* Spacing */
   --rn-space-xs: 0.5rem;
   --rn-space-sm: 1rem;
   --rn-space-md: 1.5rem;
@@ -22,10 +45,11 @@
   --rn-radius-lg: 1.25rem;
 
   /* Type */
-  --rn-font: "Segoe UI", Arial, sans-serif;
+  --rn-font: "Roboto", Arial, sans-serif;
+  --rn-font-heading: var(--rn-font);
   --rn-heading-weight: 700;
 
-  /* Override the Bootstrap 6 primary theme tokens */
+  /* Bootstrap primary */
   --bs-primary-base: var(--rn-navy);
   --bs-primary-bg: var(--rn-navy);
   --bs-primary-fg: var(--rn-navy);
@@ -34,11 +58,11 @@
   --bs-primary-bg-muted: var(--rn-sky);
   --bs-primary-border: var(--rn-steel);
   --bs-primary-contrast: #FFFFFF;
-  --bs-primary-focus-ring: color-mix(in oklch, var(--rn-orange) 70%, transparent);
+  --bs-primary-focus-ring: color-mix(in oklch, var(--rn-orange-text) 70%, transparent);
   --bs-body-font-family: var(--rn-font);
 }
 
-/* Dark mode versions of my tokens (lighter navy so text stays readable) */
+/* Dark mode */
 [data-bs-theme="dark"] {
   --rn-ink: #E6EDF4;
   --rn-mist: #131C25;
@@ -54,27 +78,31 @@
   --bs-primary-bg-muted: #24384A;
   --bs-primary-border: #3B5166;
   --bs-primary-contrast: #0F1820;
+  --rn-orange-text: #D9822B;
 }
 
-/* ---------- Base ---------- */
+/* Base */
 body {
   background-color: var(--rn-mist);
   color: var(--rn-ink);
 }
 
-h1, h2, h3 {
+h1, h2, h3,
+.navbar-brand,
+.stat-number {
+  font-family: var(--rn-font-heading);
   font-weight: var(--rn-heading-weight);
   letter-spacing: -0.01em;
 }
 
-/* Visible keyboard focus on everything interactive */
+/* Focus */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 summary:focus-visible {
-  outline: 3px solid var(--rn-orange);
+  outline: 3px solid var(--rn-orange-text);
   outline-offset: 3px;
 }
 
@@ -82,12 +110,12 @@ summary:focus-visible {
   text-transform: uppercase;
   letter-spacing: 0.15em;
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--bs-primary-fg);
   margin-bottom: var(--rn-space-xs);
 }
 
-/* Skip link appears only on keyboard focus */
+/* Skip link */
 .skip-link {
   position: absolute;
   left: var(--rn-space-sm);
@@ -103,14 +131,14 @@ summary:focus-visible {
   top: var(--rn-space-sm);
 }
 
-/* ---------- Navbar ---------- */
+/* Navbar */
 .site-nav {
   background-color: var(--rn-card);
   border-bottom: 1px solid var(--rn-steel);
 }
 
 .site-nav .navbar-brand {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1.5rem;
   color: var(--rn-ink);
 }
@@ -122,10 +150,28 @@ summary:focus-visible {
   text-underline-offset: 6px;
 }
 
-/* ---------- Hero ---------- */
+/* Hero */
 .hero {
   background-color: var(--rn-sky);
   border-radius: var(--rn-radius-lg);
+}
+
+.hero-intro {
+  max-width: 38rem;
+  margin-inline: auto;
+}
+
+.hero h1 {
+  max-width: 20ch;
+  margin-inline: auto;
+  font-size: clamp(2.1rem, 1.4rem + 3vw, 3.75rem);
+  line-height: 1.1;
+}
+
+.hero-carousel {
+  max-width: 46rem;
+  margin-inline: auto;
+  text-align: left;
 }
 
 .hero-carousel img {
@@ -139,52 +185,74 @@ summary:focus-visible {
   padding: var(--rn-space-xs) var(--rn-space-sm);
 }
 
-/* ---------- Project cards ---------- */
+/* Cards */
 .project-card {
   background-color: var(--rn-card);
   border: 1px solid var(--rn-steel);
-  border-radius: var(--rn-radius);
+  border-radius: 6px;
   overflow: hidden;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .project-card:hover,
 .project-card:focus-within {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgb(31 42 54 / 0.12);
+  border-color: var(--bs-primary-fg);
 }
 
 .project-card img {
   aspect-ratio: 16 / 10;
   object-fit: cover;
+  border-bottom: 1px solid var(--rn-steel);
 }
 
-/* Custom FLEXBOX layout: card meta row (no Bootstrap layout classes) */
-.card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--rn-space-xs);
-  font-size: 0.85rem;
+.project-card h3 {
   margin-bottom: var(--rn-space-xs);
 }
 
-.category-tag {
-  background-color: var(--bs-primary-bg-subtle);
-  color: var(--rn-ink);
-  border-radius: 999px;
-  padding: 0.15rem 0.65rem;
-  font-weight: 600;
+/* Flexbox meta */
+.card-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--rn-space-xs);
+}
+
+.card-number {
+  color: var(--rn-orange-text);
+  font-weight: 700;
+}
+
+.card-category {
+  font-weight: 500;
+}
+
+.card-year {
+  margin-left: auto;
 }
 
 .card-actions {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--rn-space-xs);
   margin-top: auto;
+  padding-top: var(--rn-space-xs);
 }
 
-/* Save button saved state */
+.card-link {
+  color: var(--rn-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.card-link:hover {
+  color: var(--bs-primary-fg);
+}
+
+/* Saved state */
 .save-btn.is-saved {
   background-color: var(--rn-orange);
   border-color: var(--rn-orange);
@@ -192,11 +260,11 @@ summary:focus-visible {
 }
 
 .filter-btn[aria-pressed="true"] {
-  outline: 3px solid var(--rn-orange);
+  outline: 3px solid var(--rn-orange-text);
   outline-offset: 2px;
 }
 
-/* ---------- Detail page ---------- */
+/* Detail page */
 .detail-media img {
   border-radius: var(--rn-radius-lg);
   aspect-ratio: 16 / 9;
@@ -222,7 +290,7 @@ summary:focus-visible {
   border-bottom: 1px solid var(--rn-steel);
 }
 
-/* Custom CSS GRID layout: stats block in the detail sidebar */
+/* Grid stats */
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -244,7 +312,7 @@ summary:focus-visible {
 .stat-number {
   display: block;
   font-size: 1.75rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.1;
 }
 
@@ -256,7 +324,7 @@ summary:focus-visible {
   color: var(--rn-orange);
 }
 
-/* ---------- Contact page ---------- */
+/* Contact page */
 .contact-panel {
   background-color: var(--rn-card);
   border: 1px solid var(--rn-steel);
@@ -286,8 +354,7 @@ summary:focus-visible {
   color: #FF9A8F;
 }
 
-/* ---------- Footer ---------- */
-/* Custom FLEXBOX layout: footer (no Bootstrap layout classes) */
+/* Flexbox footer */
 .site-footer {
   display: flex;
   flex-wrap: wrap;
@@ -311,7 +378,7 @@ summary:focus-visible {
   color: var(--rn-ink);
 }
 
-/* Small screens: stack the footer */
+/* Small screens */
 @media (max-width: 575px) {
   .site-footer {
     flex-direction: column;
@@ -319,14 +386,13 @@ summary:focus-visible {
   }
 }
 
-/* Saved count badge in the navbar */
+/* Saved badge */
 .saved-badge {
   background-color: var(--rn-orange);
   color: #1F2A36;
 }
 
-/* Closed Bootstrap dialogs are hidden but positioned absolute, which
-   added empty space under the footer. Fixed keeps them out of the flow. */
+/* Dialog fix */
 .dialog:not([open]) {
   position: fixed;
 }

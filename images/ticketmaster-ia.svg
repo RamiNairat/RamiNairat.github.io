@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Site map tree with one parent connected to several children">
-<title>Site map tree with one parent connected to several children</title>
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#29465F"/><stop offset="1" stop-color="#1F2A36"/></linearGradient></defs>
-<rect width="800" height="500" fill="url(#g)"/>
-<circle cx="700" cy="60" r="140" fill="#C7D8E8" opacity=".08"/><circle cx="80" cy="470" r="110" fill="#C7D8E8" opacity=".06"/>
-<rect x="340" y="90" width="120" height="56" rx="8" fill="#D9822B"/><path d="M400 146 V200 M170 200 H630 M170 200 V250 M400 200 V250 M630 200 V250 M170 306 V350 M120 350 H220 M120 350 V380 M220 350 V380" fill="none" stroke="#EAF0F6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="110" y="250" width="120" height="56" rx="8" fill="#C7D8E8"/><rect x="340" y="250" width="120" height="56" rx="8" fill="#C7D8E8"/><rect x="570" y="250" width="120" height="56" rx="8" fill="#C7D8E8"/><rect x="80" y="380" width="80" height="44" rx="8" fill="#EAF0F6"/><rect x="180" y="380" width="80" height="44" rx="8" fill="#EAF0F6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Site map with one parent box and several child boxes">
+<title>Site map with one parent box and several child boxes</title>
+<rect width="800" height="500" fill="#C7D8E8"/>
+<rect x="345" y="95" width="110" height="48" fill="#D9822B"/><path d="M400 143 V195 M175 195 H625 M175 195 V245 M400 195 V245 M625 195 V245 M175 293 V340 M130 340 H220 M130 340 V370 M220 340 V370" fill="none" stroke="#29465F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="120" y="245" width="110" height="48" fill="#29465F"/><rect x="345" y="245" width="110" height="48" fill="#29465F"/><rect x="570" y="245" width="110" height="48" fill="#29465F"/><rect x="95" y="370" width="70" height="40" fill="#FFFFFF"/><rect x="185" y="370" width="70" height="40" fill="#FFFFFF"/>
 </svg>

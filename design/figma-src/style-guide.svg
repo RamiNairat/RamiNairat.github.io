@@ -1,0 +1,60 @@
+<svg width="1440" height="1500" viewBox="0 0 1440 1500" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1440" height="1500" fill="white"/>
+<path d="M242 1040H88C83.5817 1040 80 1043.58 80 1048V1076C80 1080.42 83.5817 1084 88 1084H242C246.418 1084 250 1080.42 250 1076V1048C250 1043.58 246.418 1040 242 1040Z" fill="#29465F"/>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="16" font-weight="bold" letter-spacing="0em"><tspan x="102.422" y="1067.32">See my projects</tspan></text>
+<path d="M378 1040H298C293.582 1040 290 1043.58 290 1048V1076C290 1080.42 293.582 1084 298 1084H378C382.418 1084 386 1080.42 386 1076V1048C386 1043.58 382.418 1040 378 1040Z" fill="white" stroke="#AABAC8"/>
+<text fill="#29465F" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="16" font-weight="bold" letter-spacing="0em"><tspan x="319.445" y="1067.32">Save</tspan></text>
+<path d="M514 1040H434C429.582 1040 426 1043.58 426 1048V1076C426 1080.42 429.582 1084 434 1084H514C518.418 1084 522 1080.42 522 1076V1048C522 1043.58 518.418 1040 514 1040Z" fill="#D9822B"/>
+<text fill="#1F2A36" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="16" font-weight="bold" letter-spacing="0em"><tspan x="449.859" y="1067.32">Saved</tspan></text>
+<g clip-path="url(#clip0_1_2)">
+<path d="M1140 1040H760V1420H1140V1040Z" fill="#E6E6E6"/>
+<path d="M1128 1052H772V1232H1128V1052Z" fill="#B5B5B5"/>
+<text fill="#1E1E1E" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="14" letter-spacing="0em"><tspan x="888.955" y="1146.59">Image placeholder</tspan></text>
+<text fill="#1E1E1E" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="12" letter-spacing="0em"><tspan x="776" y="1261.86">02 / Business / 2026</tspan></text>
+<text fill="#1E1E1E" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="19" font-weight="bold" letter-spacing="0em"><tspan x="776" y="1291.41">Averis Compliance Website</tspan></text>
+<text fill="#1E1E1E" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="14" letter-spacing="0em"><tspan x="776" y="1317.59">Short project description goes here.</tspan></text>
+<text fill="#1E1E1E" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="14" font-weight="bold" letter-spacing="0em" text-decoration="underline"><tspan x="776" y="1397.59">View project</tspan></text>
+<path d="M1124 1376H1064V1406H1124V1376Z" fill="#CFCFCF" stroke="#9E9E9E"/>
+<text fill="#1E1E1E" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="13" letter-spacing="0em"><tspan x="1079.04" y="1395.28">Save</tspan></text>
+</g>
+<text fill="#1F2A36" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="64" font-weight="bold" letter-spacing="0em"><tspan x="80" y="129.375">Style Guide</tspan></text>
+<text fill="#5B6470" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="20" letter-spacing="0em"><tspan x="80" y="174.336">RN. Portfolio  |  CCT360 Project 2</tspan></text>
+<text fill="#1F2A36" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="28" font-weight="bold" letter-spacing="0em"><tspan x="80" y="276.07">Colours</tspan></text>
+<circle cx="140" cy="370" r="60" fill="#29465F"/>
+<text fill="#1F2A36" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="18" font-weight="bold" letter-spacing="0em"><tspan x="80" y="462.652">Navy</tspan></text>
+<text fill="#5B6470" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="16" letter-spacing="0em"><tspan x="80" y="486.969">#29465F</tspan></text>
+<circle cx="340" cy="370" r="60" fill="#1F2A36"/>
+<text fill="#1F2A36" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="18" font-weight="bold" letter-spacing="0em"><tspan x="280" y="462.652">Ink</tspan></text>
+<text fill="#5B6470" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="16" letter-spacing="0em"><tspan x="280" y="486.969">#1F2A36</tspan></text>
+<circle cx="540" cy="370" r="59.5" fill="#C7D8E8" stroke="#C9CED4"/>
+<text fill="#1F2A36" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="18" font-weight="bold" letter-spacing="0em"><tspan x="480" y="462.652">Sky</tspan></text>
+<text fill="#5B6470" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="16" letter-spacing="0em"><tspan x="480" y="486.969">#C7D8E8</tspan></text>
+<circle cx="740" cy="370" r="59.5" fill="#EAF0F6" stroke="#C9CED4"/>
+<text fill="#1F2A36" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="18" font-weight="bold" letter-spacing="0em"><tspan x="680" y="462.652">Mist</tspan></text>
+<text fill="#5B6470" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="16" letter-spacing="0em"><tspan x="680" y="486.969">#EAF0F6</tspan></text>
+<circle cx="940" cy="370" r="60" fill="#AABAC8"/>
+<text fill="#1F2A36" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="18" font-weight="bold" letter-spacing="0em"><tspan x="880" y="462.652">Steel</tspan></text>
+<text fill="#5B6470" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="16" letter-spacing="0em"><tspan x="880" y="486.969">#AABAC8</tspan></text>
+<circle cx="1140" cy="370" r="60" fill="#D9822B"/>
+<text fill="#1F2A36" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="18" font-weight="bold" letter-spacing="0em"><tspan x="1080" y="462.652">Orange</tspan></text>
+<text fill="#5B6470" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="16" letter-spacing="0em"><tspan x="1080" y="486.969">#D9822B</tspan></text>
+<text fill="#1F2A36" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="28" font-weight="bold" letter-spacing="0em"><tspan x="80" y="606.07">Typography</tspan></text>
+<text fill="#1F2A36" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="96" font-weight="bold" letter-spacing="0em"><tspan x="80" y="721.312">Aa</tspan></text>
+<text fill="#1F2A36" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="18" font-weight="bold" letter-spacing="0em"><tspan x="260" y="656.652">Headings</tspan></text>
+<text fill="#1F2A36" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="48" font-weight="bold" letter-spacing="0em"><tspan x="260" y="711.906">Designing digital experiences</tspan></text>
+<text fill="#5B6470" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="16" letter-spacing="0em"><tspan x="260" y="744.969">Roboto Bold, 48px</tspan></text>
+<text fill="#1F2A36" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="96" letter-spacing="0em"><tspan x="80" y="889.312">Aa</tspan></text>
+<text fill="#1F2A36" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="18" font-weight="bold" letter-spacing="0em"><tspan x="260" y="824.652">Body text</tspan></text>
+<text fill="#1F2A36" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="16" letter-spacing="0em"><tspan x="260" y="854.469">I&#39;m a third-year at UTM. I build websites, side projects and the odd small business.</tspan></text>
+<text fill="#5B6470" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="16" letter-spacing="0em"><tspan x="260" y="886.969">Roboto Regular, 16px</tspan></text>
+<text fill="#1F2A36" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="28" font-weight="bold" letter-spacing="0em"><tspan x="80" y="1006.07">Buttons</tspan></text>
+<text fill="#5B6470" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="16" letter-spacing="0em"><tspan x="80" y="1112.97">Primary</tspan></text>
+<text fill="#5B6470" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="16" letter-spacing="0em"><tspan x="290" y="1112.97">Outline</tspan></text>
+<text fill="#5B6470" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="16" letter-spacing="0em"><tspan x="426" y="1112.97">Saved</tspan></text>
+<text fill="#1F2A36" style="white-space: pre" xml:space="preserve" font-family="Roboto, Arial, sans-serif" font-size="28" font-weight="bold" letter-spacing="0em"><tspan x="760" y="1006.07">Project card</tspan></text>
+<defs>
+<clipPath id="clip0_1_2">
+<rect width="380" height="380" fill="white" transform="translate(760 1040)"/>
+</clipPath>
+</defs>
+</svg>
