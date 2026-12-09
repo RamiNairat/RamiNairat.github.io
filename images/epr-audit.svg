@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Packaging box with a recycling arrow loop">
+<title>Packaging box with a recycling arrow loop</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#29465F"/><stop offset="1" stop-color="#1F2A36"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#g)"/>
+<circle cx="700" cy="60" r="140" fill="#C7D8E8" opacity=".08"/><circle cx="80" cy="470" r="110" fill="#C7D8E8" opacity=".06"/>
+<path d="M250 230 L400 170 L550 230 L400 290 Z" fill="#C7D8E8"/><path d="M250 230 V360 L400 420 V290 Z" fill="#AABAC8"/><path d="M550 230 V360 L400 420 V290 Z" fill="#EAF0F6"/><path d="M600 120 A70 70 0 1 1 530 70" fill="none" stroke="#D9822B" stroke-width="10" stroke-linecap="round"/><polygon points="520,48 548,72 515,90" fill="#D9822B"/>
+</svg>

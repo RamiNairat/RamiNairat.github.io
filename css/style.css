@@ -1,0 +1,332 @@
+/* CCT360 Project 2 - my styles
+   Colours and spacing match my Figma style guide (design/) */
+
+/* ---------- Design tokens ---------- */
+:root {
+  /* Colours from Project 1 */
+  --rn-navy: #29465F;        /* primary */
+  --rn-navy-dark: #1F3549;   /* primary hover */
+  --rn-ink: #1F2A36;         /* body text */
+  --rn-sky: #C7D8E8;         /* soft panels */
+  --rn-mist: #EAF0F6;        /* page background */
+  --rn-steel: #AABAC8;       /* borders */
+  --rn-orange: #D9822B;      /* accent */
+  --rn-card: #F5F8FB;        /* card surface */
+
+  /* Spacing and shape */
+  --rn-space-xs: 0.5rem;
+  --rn-space-sm: 1rem;
+  --rn-space-md: 1.5rem;
+  --rn-space-lg: 3rem;
+  --rn-radius: 0.75rem;
+  --rn-radius-lg: 1.25rem;
+
+  /* Type */
+  --rn-font: "Segoe UI", Arial, sans-serif;
+  --rn-heading-weight: 700;
+
+  /* Override the Bootstrap 6 primary theme tokens */
+  --bs-primary-base: var(--rn-navy);
+  --bs-primary-bg: var(--rn-navy);
+  --bs-primary-fg: var(--rn-navy);
+  --bs-primary-fg-emphasis: var(--rn-navy-dark);
+  --bs-primary-bg-subtle: var(--rn-sky);
+  --bs-primary-bg-muted: var(--rn-sky);
+  --bs-primary-border: var(--rn-steel);
+  --bs-primary-contrast: #FFFFFF;
+  --bs-primary-focus-ring: color-mix(in oklch, var(--rn-orange) 70%, transparent);
+  --bs-body-font-family: var(--rn-font);
+}
+
+/* Dark mode versions of my tokens (lighter navy so text stays readable) */
+[data-bs-theme="dark"] {
+  --rn-ink: #E6EDF4;
+  --rn-mist: #131C25;
+  --rn-card: #1B2733;
+  --rn-sky: #24384A;
+  --rn-steel: #3B5166;
+
+  --bs-primary-base: #8FB3D3;
+  --bs-primary-bg: #8FB3D3;
+  --bs-primary-fg: #A9C6E0;
+  --bs-primary-fg-emphasis: #CFE0EE;
+  --bs-primary-bg-subtle: #24384A;
+  --bs-primary-bg-muted: #24384A;
+  --bs-primary-border: #3B5166;
+  --bs-primary-contrast: #0F1820;
+}
+
+/* ---------- Base ---------- */
+body {
+  background-color: var(--rn-mist);
+  color: var(--rn-ink);
+}
+
+h1, h2, h3 {
+  font-weight: var(--rn-heading-weight);
+  letter-spacing: -0.01em;
+}
+
+/* Visible keyboard focus on everything interactive */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--rn-orange);
+  outline-offset: 3px;
+}
+
+.small-heading {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--bs-primary-fg);
+  margin-bottom: var(--rn-space-xs);
+}
+
+/* Skip link appears only on keyboard focus */
+.skip-link {
+  position: absolute;
+  left: var(--rn-space-sm);
+  top: -4rem;
+  z-index: 2000;
+  padding: var(--rn-space-xs) var(--rn-space-sm);
+  background: var(--rn-navy);
+  color: #FFFFFF;
+  border-radius: var(--rn-radius);
+}
+
+.skip-link:focus {
+  top: var(--rn-space-sm);
+}
+
+/* ---------- Navbar ---------- */
+.site-nav {
+  background-color: var(--rn-card);
+  border-bottom: 1px solid var(--rn-steel);
+}
+
+.site-nav .navbar-brand {
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--rn-ink);
+}
+
+.site-nav .nav-link.active {
+  color: var(--bs-primary-fg);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background-color: var(--rn-sky);
+  border-radius: var(--rn-radius-lg);
+}
+
+.hero-carousel img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.carousel-caption-box {
+  background-color: var(--rn-card);
+  border-radius: 0 0 var(--rn-radius) var(--rn-radius);
+  padding: var(--rn-space-xs) var(--rn-space-sm);
+}
+
+/* ---------- Project cards ---------- */
+.project-card {
+  background-color: var(--rn-card);
+  border: 1px solid var(--rn-steel);
+  border-radius: var(--rn-radius);
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.project-card:hover,
+.project-card:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgb(31 42 54 / 0.12);
+}
+
+.project-card img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+/* Custom FLEXBOX layout: card meta row (no Bootstrap layout classes) */
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--rn-space-xs);
+  font-size: 0.85rem;
+  margin-bottom: var(--rn-space-xs);
+}
+
+.category-tag {
+  background-color: var(--bs-primary-bg-subtle);
+  color: var(--rn-ink);
+  border-radius: 999px;
+  padding: 0.15rem 0.65rem;
+  font-weight: 600;
+}
+
+.card-actions {
+  display: flex;
+  gap: var(--rn-space-xs);
+  margin-top: auto;
+}
+
+/* Save button saved state */
+.save-btn.is-saved {
+  background-color: var(--rn-orange);
+  border-color: var(--rn-orange);
+  color: #1F2A36;
+}
+
+.filter-btn[aria-pressed="true"] {
+  outline: 3px solid var(--rn-orange);
+  outline-offset: 2px;
+}
+
+/* ---------- Detail page ---------- */
+.detail-media img {
+  border-radius: var(--rn-radius-lg);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.sidebar-panel {
+  background-color: var(--rn-card);
+  border: 1px solid var(--rn-steel);
+  border-radius: var(--rn-radius);
+  padding: var(--rn-space-md);
+}
+
+.meta-list dt {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.meta-list dd {
+  margin-bottom: var(--rn-space-sm);
+  padding-bottom: var(--rn-space-xs);
+  border-bottom: 1px solid var(--rn-steel);
+}
+
+/* Custom CSS GRID layout: stats block in the detail sidebar */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--rn-space-sm);
+  margin-top: var(--rn-space-md);
+}
+
+.stat-grid .stat {
+  background-color: var(--rn-sky);
+  border-radius: var(--rn-radius);
+  padding: var(--rn-space-sm);
+  text-align: center;
+}
+
+.stat-grid .stat-wide {
+  grid-column: 1 / -1;
+}
+
+.stat-number {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+}
+
+.key-points li::marker {
+  color: var(--rn-orange);
+}
+
+/* ---------- Contact page ---------- */
+.contact-panel {
+  background-color: var(--rn-card);
+  border: 1px solid var(--rn-steel);
+  border-radius: var(--rn-radius-lg);
+  padding: var(--rn-space-md);
+}
+
+.status-dot {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background-color: var(--rn-steel);
+  margin-right: 0.4rem;
+}
+
+.status-dot.is-open {
+  background-color: #2E8B57;
+}
+
+.char-count.is-near-limit {
+  color: #B3261E;
+  font-weight: 700;
+}
+
+[data-bs-theme="dark"] .char-count.is-near-limit {
+  color: #FF9A8F;
+}
+
+/* ---------- Footer ---------- */
+/* Custom FLEXBOX layout: footer (no Bootstrap layout classes) */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--rn-space-sm);
+  padding: var(--rn-space-md) 5%;
+  background-color: var(--rn-sky);
+  margin-top: var(--rn-space-lg);
+}
+
+.footer-links {
+  display: flex;
+  gap: var(--rn-space-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links a {
+  color: var(--rn-ink);
+}
+
+/* Small screens: stack the footer */
+@media (max-width: 575px) {
+  .site-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Saved count badge in the navbar */
+.saved-badge {
+  background-color: var(--rn-orange);
+  color: #1F2A36;
+}
+
+/* Closed Bootstrap dialogs are hidden but positioned absolute, which
+   added empty space under the footer. Fixed keeps them out of the flow. */
+.dialog:not([open]) {
+  position: fixed;
+}

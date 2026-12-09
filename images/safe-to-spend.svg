@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Phone outline showing one large number">
+<title>Phone outline showing one large number</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#29465F"/><stop offset="1" stop-color="#1F2A36"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#g)"/>
+<circle cx="700" cy="60" r="140" fill="#C7D8E8" opacity=".08"/><circle cx="80" cy="470" r="110" fill="#C7D8E8" opacity=".06"/>
+<rect x="310" y="60" width="180" height="380" rx="28" fill="none" stroke="#EAF0F6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><text x="400" y="235" text-anchor="middle" font-family="Arial" font-size="22" fill="#C7D8E8">today</text><text x="400" y="290" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="64" fill="#D9822B">$42</text><line x1="370" y1="410" x2="430" y2="410" stroke="#EAF0F6" stroke-width="6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Circular gauge with a needle pointing high">
+<title>Circular gauge with a needle pointing high</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14202B"/><stop offset="1" stop-color="#1F2A36"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#g)"/>
+<circle cx="700" cy="60" r="140" fill="#C7D8E8" opacity=".08"/><circle cx="80" cy="470" r="110" fill="#C7D8E8" opacity=".06"/>
+<path d="M230 330 A170 170 0 1 1 570 330" fill="none" stroke="#EAF0F6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M480 155 A170 170 0 0 1 570 330" fill="none" stroke="#7CF29A" stroke-width="14" stroke-linecap="round"/><line x1="400" y1="300" x2="510" y2="190" stroke="#D9822B" stroke-width="10" stroke-linecap="round"/><circle cx="400" cy="300" r="18" fill="#EAF0F6"/><text x="400" y="400" text-anchor="middle" font-family="monospace" font-size="56" fill="#7CF29A">62.4</text>
+</svg>
