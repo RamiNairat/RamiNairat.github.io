@@ -168,5 +168,29 @@ if (projectGrid) {
   renderCards(projects);
 }
 
+// ---------- Category filter buttons (index.html) ----------
+
+const filterButtons = document.querySelector("#filterButtons");
+
+// Show only the projects in the chosen category
+function filterProjects(category) {
+  const list = category === "All"
+    ? projects
+    : projects.filter((project) => project.category === category);
+  renderCards(list);
+  filterButtons.querySelectorAll(".filter-btn").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.category === category));
+  });
+}
+
+if (filterButtons) {
+  filterButtons.addEventListener("click", (event) => {
+    const button = event.target.closest(".filter-btn");
+    if (button) {
+      filterProjects(button.dataset.category);
+    }
+  });
+}
+
 // Draw the saved badge and dialog list on every page
 updateSavedUI();
