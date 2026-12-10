@@ -26,15 +26,15 @@
 /* Tokens */
 :root {
   /* Colours */
-  --rn-navy: #29465F;        /* primary */
-  --rn-navy-dark: #1F3549;   /* hover */
-  --rn-ink: #1F2A36;         /* text */
-  --rn-sky: #C7D8E8;         /* panels */
-  --rn-mist: #EAF0F6;        /* background */
-  --rn-steel: #AABAC8;       /* borders */
-  --rn-orange: #D9822B;      /* accent */
-  --rn-orange-text: #9E5316; /* readable orange */
-  --rn-card: #F5F8FB;        /* cards */
+  --rn-navy: #29465F;        
+  --rn-navy-dark: #1F3549;   
+  --rn-ink: #1F2A36;         
+  --rn-sky: #C7D8E8;         
+  --rn-mist: #EAF0F6;        
+  --rn-steel: #AABAC8;       
+  --rn-orange: #D9822B;     
+  --rn-orange-text: #9E5316; 
+  --rn-card: #F5F8FB;        
 
   /* Spacing */
   --rn-space-xs: 0.5rem;
